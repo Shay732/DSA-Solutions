@@ -29,7 +29,7 @@ int rob(vector<int>& nums){
 //Dynamic Programming
 //Tabulation    O(n), O(1)
 //The max money from including the nth house is f(n) = max(f(n-1), f(n-2) + nums[n])
-int rob(vector<int>& nums){
+int Rob(vector<int>& nums){
     int maxMoney2 = nums[0];    //maxMoney at n-2
     int n = nums.size();
     int maxMoney1 = maxMoney2;     //maxMoney at n-1
@@ -47,24 +47,31 @@ int rob(vector<int>& nums){
 
 //Memoization
 //O(n), O(n)
-int x(vector<int>& nums, vector<int>& mxMoney, int i){
-    if(i == 0) return mxMoney[0];
-    if(i == 1) return mxMoney[1];
+class SolutionMemo{
+public:
+    int x(vector<int>& nums, vector<int>& mxMoney, int i){
+        if(i == 0) return mxMoney[0];
+        if(i == 1) return mxMoney[1];
 
-    if(mxMoney[i-2] == -1){
-        mxMoney[i-2] = x(nums, mxMoney, i-2);
+        if(mxMoney[i-2] == -1){
+            mxMoney[i-2] = x(nums, mxMoney, i-2);
+        }
+
+        if(mxMoney[i-1] == -1){
+            mxMoney[i-1] = x(nums, mxMoney, i-1);
+        }
+
+        return max(mxMoney[i-1], mxMoney[i-2] + nums[i]);
     }
-
-    if(mxMoney[i-1] == -1){
-        mxMoney[i-1] = x(nums, mxMoney, i-1);
+    int rob(vector<int>& nums){
+        vector<int> mxMoney(nums.size()+1, -1);
+        mxMoney[0] = nums[0];
+        if(nums.size() > 1) mxMoney[1] = max(nums[0], nums[1]);
+        
+        return x(nums, mxMoney, nums.size()-1);
     }
+};
 
-    return max(mxMoney[i-1], mxMoney[i-2] + nums[i]);
-}
-int rob(vector<int>& nums){
-    vector<int> mxMoney(nums.size()+1, -1);
-    mxMoney[0] = nums[0];
-    if(nums.size() > 1) mxMoney[1] = max(nums[0], nums[1]);
-    
-    return x(nums, mxMoney, nums.size()-1);
+int main(){
+    return 0;
 }

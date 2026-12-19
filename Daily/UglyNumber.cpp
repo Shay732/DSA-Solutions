@@ -1,5 +1,6 @@
 #include<cmath>
 #include<iostream>
+#include<numeric>
 #include<algorithm>
 #include<climits>
 using namespace std;

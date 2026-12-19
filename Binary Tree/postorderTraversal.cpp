@@ -22,7 +22,7 @@ void traversse(TreeNode* root, vector<int>& res){
     traversse(root->right, res);
     res.push_back(root->val);
 }
-vector<int> postorderTraversal(TreeNode* root) {
+vector<int> PostorderTraversal(TreeNode* root) {
     vector<int> res;
     traversse(root, res);
     return res;
@@ -77,3 +77,6 @@ vector<int> postOrderTraversal(TreeNode* root){
     return res;
 }
 
+int main(){
+    return 0;
+}

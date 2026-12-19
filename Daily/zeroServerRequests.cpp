@@ -26,8 +26,3 @@ public:
         return arr;
     }
 };
-
-class Solution{
-public:
-
-}

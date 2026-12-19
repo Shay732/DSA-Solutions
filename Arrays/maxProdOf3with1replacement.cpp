@@ -1,5 +1,7 @@
 #include<vector>
 #include<algorithm>
+#include<iostream>
+#include<cmath>
 using namespace std;
 
 //Leetcode 3732. Maximum Product of Three ELements After One Replacement
@@ -18,3 +20,9 @@ public:
         return abs(1e5 * largest * secLargest);
     }
 };
+
+int main(){
+    Solution sol;
+    vector<int> nums = {1,2,3,4,5};
+    cout<<sol.maxProduct(nums);
+}

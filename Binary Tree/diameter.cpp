@@ -26,8 +26,8 @@ int maxLength(TreeNode* root){          //max length of a path passing through a
 int TreeDiameter(TreeNode* root){
     if(!root) return 0;
     int currentDiameter = maxLength(root);
-    int leftDiameter = treeDiameter(root->left);
-    int rightDiameter = treeDiameter(root->right);
+    int leftDiameter = TreeDiameter(root->left);
+    int rightDiameter = TreeDiameter(root->right);
     return max(currentDiameter, max(leftDiameter, rightDiameter));
 }
 
@@ -48,3 +48,6 @@ int treeDiameter(TreeNode* root){
     return maxDiam;
 }
 
+int main(){
+    return 0;
+}

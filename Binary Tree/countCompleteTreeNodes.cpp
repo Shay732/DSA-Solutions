@@ -21,7 +21,7 @@ int countNodes(TreeNode* root) {
 
 
 //O(n) worst case, just use BFS
-int countNodes(TreeNode* root) {
+int CountNodes(TreeNode* root) {
     if(!root) return 0;
     queue<TreeNode*> q;
     q.push(root);
@@ -39,4 +39,8 @@ int countNodes(TreeNode* root) {
         count += levelsize;
     }
     return count;
+}
+
+int main(){
+    return 0;
 }

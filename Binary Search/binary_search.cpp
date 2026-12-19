@@ -141,7 +141,7 @@ int single_Non_Duplicate(const vector<int>& nums) {
     }
     return nums[low];
 }
-int findMin(vector<int>& nums) {
+int findmin(vector<int>& nums) {
     int low=0, high=nums.size()-1, ans;
     while(low<high){
         int mid=low+(high-low)/2;

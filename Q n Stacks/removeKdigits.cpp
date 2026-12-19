@@ -63,7 +63,7 @@ string removeKdigits(string num, int k) {
     return num;
 }
 
-string removeKdigits(string num, int k) {
+string RemoveKdigits(string num, int k) {
     string ans = "";
     int n = num.size();
     if (n <= k)

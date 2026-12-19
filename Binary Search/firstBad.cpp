@@ -8,7 +8,7 @@ int firstBadVersion(int n) {
     int low = 1, high = n;
     while(low <= high){
         int mid = low + (high-low)/2;
-        if(isBadVersion(mid)){
+        if(isBadVersion(mid)){      //isBadVersion is predefined in the given problem in Leetcode
             high = mid - 1;
         }
         else{

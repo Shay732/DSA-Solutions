@@ -54,10 +54,6 @@ vector<vector<int>> rmOverlap(vector<vector<int>>& intervals){
 
     vector<vector<int>> res;
     int count = 0;
-    int n = intervals.size();
-    for(int i = 0; i < n-1; ++i){
-        if()
-    }
 }
 
 vector<vector<int>> mI(vector<vector<int>>& intervals){

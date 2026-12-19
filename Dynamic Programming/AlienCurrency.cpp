@@ -19,7 +19,7 @@ int minCoins(int value){
 }
 
 
-int minCoins(int value) {
+int MinCoins(int value) {
     // "value + 1" acts as infinity, because you can never use more than 'value' coins.
     vector<int> dp(value + 1, value + 1);
     dp[0] = 0; // Base case: 0 coins to make 0 cents

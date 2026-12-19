@@ -11,11 +11,6 @@ struct TreeNode{
     TreeNode(int v): val(v), left(nullptr), right(nullptr){}
 };
 
-//inorder traversal of a BST is in ascending order
-bool isValidBST(TreeNode* root) {
-    TreeNode* prev = nullptr;
-    return inorder(root, prev);
-}
 bool inorder(TreeNode* root, TreeNode*& prev){
     if(!root) return true;
     bool left = inorder(root->left, prev);
@@ -28,4 +23,10 @@ bool inorder(TreeNode* root, TreeNode*& prev){
 
     int right = inorder(root->right, prev);
     return right;
+}
+
+//inorder traversal of a BST is in ascending order
+bool isValidBST(TreeNode* root) {
+    TreeNode* prev = nullptr;
+    return inorder(root, prev);
 }

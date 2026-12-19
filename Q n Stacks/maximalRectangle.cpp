@@ -9,6 +9,33 @@ using namespace std;
     // formed by different heights where height of each index(with value 1)
     // within the row is the number of consecutive 1s starting from that row
 
+//Helper
+int largestRectangleArea(vector<int>& heights) {
+    stack<int> s;
+    int maxarea = -1;
+    int n = heights.size();
+    for (int i = 0; i < n; ++i) {
+        while (!s.empty() && heights[s.top()] > heights[i]) {
+            int currheight = heights[s.top()];
+            s.pop();
+            int left = s.empty()? -1: s.top();
+            int currarea = currheight * (i - left - 1);
+            // cout<<i<<" "<<s.top()<<" "<<currarea<<endl;
+            maxarea = max(maxarea, currarea);
+        }
+        s.push(i);
+    }
+    while (!s.empty()) {
+        int currheight = heights[s.top()];
+        s.pop();
+        int left = s.empty() ? -1 : s.top();
+        int currarea = currheight * (n - left - 1);
+        maxarea = max(currarea, maxarea);
+        // cout<<n<<" "<<left<<" "<<currarea<<endl;
+    }
+    return maxarea;
+}
+
 //O(N^2 * M), O(M)
 int MaximalRectangle(vector<vector<char>>& matrix) {
     int n = matrix.size();
@@ -53,33 +80,6 @@ int maximalRectangle(vector<vector<char>>& matrix){
         }
         int area = largestRectangleArea(heights);
         maxarea = max(maxarea, area);
-    }
-    return maxarea;
-}
-
-//Helper
-int largestRectangleArea(vector<int>& heights) {
-    stack<int> s;
-    int maxarea = -1;
-    int n = heights.size();
-    for (int i = 0; i < n; ++i) {
-        while (!s.empty() && heights[s.top()] > heights[i]) {
-            int currheight = heights[s.top()];
-            s.pop();
-            int left = s.empty()? -1: s.top();
-            int currarea = currheight * (i - left - 1);
-            // cout<<i<<" "<<s.top()<<" "<<currarea<<endl;
-            maxarea = max(maxarea, currarea);
-        }
-        s.push(i);
-    }
-    while (!s.empty()) {
-        int currheight = heights[s.top()];
-        s.pop();
-        int left = s.empty() ? -1 : s.top();
-        int currarea = currheight * (n - left - 1);
-        maxarea = max(currarea, maxarea);
-        // cout<<n<<" "<<left<<" "<<currarea<<endl;
     }
     return maxarea;
 }

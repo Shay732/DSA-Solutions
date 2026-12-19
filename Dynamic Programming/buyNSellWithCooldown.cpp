@@ -52,3 +52,7 @@ int maxProfit(vector<int>& prices){
     }
     return mxNotHolding;
 }
+
+int main(){
+    return 0;
+}

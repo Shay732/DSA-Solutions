@@ -27,7 +27,7 @@ bool checkChildrenSum(TreeNode* root) {
 
 //Top down (preorder) better best case complexity than bottom up
 //O(1) best case
-bool checkChildrenSum(TreeNode* root){
+bool CheckChildrenSum(TreeNode* root){
     if(!root || (!root->right && !root->left)) return true;
 
     int l = root->left? root->left->val: 0;
@@ -40,3 +40,7 @@ bool checkChildrenSum(TreeNode* root){
 //for each node, just check its children's values
 //Post order is better when we need to do O(n) or worse operations for every node
 //In those problems, we just carry information from the bottom up
+
+int main(){
+    return 0;
+}
